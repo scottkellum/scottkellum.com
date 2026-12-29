@@ -387,40 +387,60 @@ const pinnedWork = work
 	.work {
 	  display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
-		gap: 1rem;
+		gap: var(--gutter);
 	}
 
 	.work article {
 	  position: relative;
 		aspect-ratio: 1 / 1;
 		overflow: clip;
+		display: grid;
+		grid-template-columns: var(--gutter) 1fr;
+		grid-template-rows: 1fr auto;
 	}
 
 	.work img {
-	  position: absolute;
-		inset: 0;
 		width: calc(100% - 2px);
 		height: calc(100% - 2px);
 		z-index: -1;
 		object-fit: cover;
 		border: 1px solid var(--border);
+		grid-row: 1 / -1;
+		grid-column: 1 / -1;
+		object-view-box: inset(0%);
+		transition: object-view-box 2s ease-in-out;
+	}
+	.work article:hover img {
+	object-view-box: inset(5%);
 	}
 
 	.work .text {
 	  background: var(--background);
-		position: absolute;
 		inset-block-end: 0;
-		inset-inline: 2rem 0;
+		inset-inline: var(--gutter) 0;
 		border: 1px solid var(--border);
 		border-inline-width: 1px 0;
 		border-block-width: 1px 0;
 		padding: 1rem 0 0 1rem;
+		grid-row: 2 / -1;
+		grid-column: 2 / -1;
 	}
 
 	.work .hed {
 	  text-box: trim-start cap alphabetic;
 		margin-block: 0 0.2em;
 		line-height: 1;
+		text-wrap: balance;
+	}
+
+	.work p {
+	display: none;
+	}
+
+	.work a::after {
+	  content: '';
+		position: absolute;
+		inset: 0;
 	}
 
 	/* PHOTOGRAPHY */
