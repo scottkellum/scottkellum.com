@@ -26,12 +26,10 @@ const work = (await getCollection('work')).sort(
 const featuredPost = work.find((post) => post.data.featured);
 
 const pinnedWriting = work
-	.filter((post) => post.data.pinned && post.data.category === 'writing' && post.id !== featuredPost?.id)
-	.slice(0, 2);
+	.filter((post) => post.data.pinned && post.data.category === 'writing' && post.id !== featuredPost?.id);
 
 const pinnedWork = work
-	.filter((post) => post.data.pinned && post.data.category === 'work')
-	.slice(0, 2);
+	.filter((post) => post.data.pinned && post.data.category === 'work');
 ---
 
 <Landing title="Scott Kellum — Human-centered and technology-driven design" description={SITE_DESCRIPTION}>
@@ -312,6 +310,117 @@ const pinnedWork = work
 			overflow: auto;
 			border-block: 1px solid var(--border);
 		}
+	}
+
+	/* WRITING */
+
+	.writing {
+  	display: flex;
+  	flex-direction: column;
+  	gap: 1rem;
+
+	}
+
+	.writing article {
+  	display: flex;
+    gap: 1rem;
+    position: relative;
+	}
+
+	.writing article::before {
+	  content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		left: 0;
+		height: 1px;
+		background-color: var(--border);
+	}
+
+	.writing img {
+	  --image-size: min(30vw, 12rem);
+    width: var(--image-size);
+    max-height: var(--image-size);
+    height: auto;
+    border: 1px solid var(--border);
+	}
+
+	.writing .text {
+	margin-block: 1rem 0;
+	}
+
+	.writing .hed {
+	  text-box: trim-start cap alphabetic;
+		margin-block: 0 0.2em;
+		line-height: 1;
+	}
+
+	.writing a::after {
+	  content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	@media (width < 30em) {
+	  .writing article {
+			flex-direction: column;
+		}
+		.writing article::before {
+		  width: 1px;
+			bottom: 0;
+			height: 100%;
+		}
+		.writing img {
+		  width: 100%;
+			height: auto;
+			max-height: none;
+		}
+		.writing .text {
+		  margin-inline-start: 1rem;
+			margin-block-start: 0;
+		}
+	}
+
+	/* WORK */
+
+	.work {
+	  display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
+		gap: 1rem;
+	}
+
+	.work article {
+	  position: relative;
+		aspect-ratio: 1 / 1;
+		overflow: clip;
+	}
+
+	.work img {
+	  position: absolute;
+		inset: 0;
+		width: calc(100% - 2px);
+		height: calc(100% - 2px);
+		z-index: -1;
+		object-fit: cover;
+		border: 1px solid var(--border);
+	}
+
+	.work .text {
+	  background: var(--background);
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline: 2rem 0;
+		border: 1px solid var(--border);
+		border-inline-width: 1px 0;
+		border-block-width: 1px 0;
+		padding: 1rem 0 0 1rem;
+	}
+
+	.work .hed {
+	  text-box: trim-start cap alphabetic;
+		margin-block: 0 0.2em;
+		line-height: 1;
 	}
 
 	/* PHOTOGRAPHY */
