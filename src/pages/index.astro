@@ -58,7 +58,7 @@ const pinnedWork = work
         <div class="bottom">
           <div class="colophon-link">
             <p>Headshot by <a href="https://normanposselt.com/" target="_blank">Norman Posselt</a></p>
-            <p><a href="#colophon">Find more information about this site in the colophon.</a></p>
+            <p><a href="#colophon">More information about this site and AI use in the colophon.</a></p>
           </div>
         </div>
   		</div>
@@ -109,6 +109,9 @@ const pinnedWork = work
 		  <h2>Colophon</h2>
       <p>The text is set in <a href="https://ivyfoundry.com/families/ivypresto/" target="_blank">IvyPresto from Ivy Foundry</a> and served with <a href="https://typographer.com/" target="_blank">Typographer</a>. Headlines are set in <a href="https://connary.com/fonts/wayfinder/" target="_blank">Wayfinder by Connary Fagen</a> and served with <a href="https://typographer.com/" target="_blank">Typographer</a>. Cover headlines are set in <a href="https://www.futurefonts.com/cinketype/kass" target="_blank">Kass by Cinketype</a>. <a href="https://www.futurefonts.com/rudiger/arnold" target="_blank">Arnold by Rüdiger</a> is used for supporting text.</p>
       <p>Special thanks to <a href="https://kizu.dev/">Roman Komarov</a> for assistance with some of the pagination CSS.</p>
+      <h3>AI Use and disclosure</h3>
+      <p>I pour my passion into this website, including the writing, photography, design, and front-end development. It’s important to me to stand by every word and line I write, and I do not use LLMs to generate ideas, designs, or CSS. There are also areas of web development I don’t enjoy as much, so I may occasionally use LLMs to help with API calls, feed structuring, and build tool configuration.</p>
+      <p>I use Grammarly for my writing. I was diagnosed with dyslexia early in my life, and while I often overlook my spelling and grammar mistakes, many readers do not. I would like to discuss the concepts and ideas in my writing, not my typos.</p>
 		</section>
 
 	</main>
@@ -135,9 +138,10 @@ const pinnedWork = work
 		height: 100%;
 		width: min(60rem, 100vw - var(--gutter));
 		padding: var(--gutter);
-		padding-block-end: calc(var(--gutter) * 2);
+		padding-block: 2rem calc(var(--gutter) * 2);
 		overflow-y: auto;
-		border-inline-start: 1px solid var(--border);
+		/*border-inline-start: 1px solid var(--border);*/
+		box-shadow: -1px 0 0 var(--border);
 	}
 	h2 {
 		font: inherit;
@@ -166,6 +170,7 @@ const pinnedWork = work
 		overflow: hidden;
 		padding-block-end: 0;
 		border-inline-start: none;
+		z-index: -1;
 	}
 	.cover,
 	.cover::scroll-marker {
@@ -235,7 +240,7 @@ const pinnedWork = work
 		mix-blend-mode: var(--blend);
 		display: block;
 		rotate: 180deg;
-		translate: calc(var(--gutter) * -1) calc(var(--gutter) * -1);
+		translate: calc(var(--gutter) * -1) -2rem;
 	}
 
 	.masthead .eyebrow {
@@ -255,11 +260,9 @@ const pinnedWork = work
 	}
 	.masthead ul {
   	display: flex;
+    flex-direction: column;
   	flex-wrap: wrap;
-    /*gap: 1rem;*/
-	}
-	li + li::before {
-	  content: ' • ';
+    margin-block: 0.5em;
 	}
 	.masthead .text {
     height: calc(100dvh - (var(--gutter) * 3));
@@ -386,7 +389,7 @@ const pinnedWork = work
 
 	.work {
 	  display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(60vw, 18rem), 1fr));
 		gap: var(--gutter);
 	}
 
@@ -480,5 +483,16 @@ const pinnedWork = work
 	.colophon {
   	max-width: 40rem;
     overflow: auto;
+	}
+
+	.colophon p+p {
+	  text-indent: 25%;
+	}
+	.colophon h3 {
+	  font-family: var(--font-display);
+		margin-block: 1lh 0;
+		font-size: 1.5em;
+		line-height: 1lh;
+		font-weight: 500;
 	}
 </style>

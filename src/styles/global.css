@@ -20,7 +20,7 @@ html {
     "DejaVu Sans Mono", monospace;
 
   font-family: var(--font-text);
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--foreground);
   background-color: var(--background);
   scrollbar-color: var(--primary) var(--background);
@@ -69,6 +69,13 @@ a {
 a:hover,
 a:focus {
   text-decoration-color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+}
+::selection {
+  background-color: color-mix(var(--primary), var(--background));
 }
 
 /* Orient the page flow direction as horizontal */
