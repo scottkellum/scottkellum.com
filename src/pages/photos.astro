@@ -3,6 +3,8 @@
 import Filmstrip from '../components/Filmstrip.astro';
 import HomeLink from '../components/HomeLink.astro';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Generated at build time by src/integrations/og-images.mjs
+const ogImage = new URL('/og/photos.png', Astro.site);
 
 let title = 'Scott Kellum’s Photographs';
 let description = 'Photos taken by Scott Kellum. Most on Ilford HP5+ film with my Leica M3 and Vöigtlander 50mm f1.5 Nokton MC II';
@@ -40,6 +42,12 @@ let description = 'Photos taken by Scott Kellum. Most on Ilford HP5+ film with m
     <meta property="og:url" content={Astro.url} />
     <meta property="og:title" content={`${title}`} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
 
 		<style>
 			:root {

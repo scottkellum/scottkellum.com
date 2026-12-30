@@ -1,0 +1,115 @@
+---
+// Open Graph image template.
+//
+// This page is screenshotted at 1200×630 for every page on the site during
+// `astro build` (see src/integrations/og-images.mjs), then removed from the
+// build output. Each page's title is passed in through `?title=`.
+//
+// Preview while styling: http://localhost:4321/og-template/?title=Your%20page%20title
+import '../styles/fonts.css';
+import { TYPOGRAPHER_CSS } from '../consts';
+import Filters from '../components/Filters.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="robots" content="noindex" />
+		<title>OG image template</title>
+		<link rel="stylesheet" href={TYPOGRAPHER_CSS} />
+	</head>
+	<body>
+		<Filters />
+		<main class="og">
+			<h1 class="og-title" id="og-title">Human-centered and technology-driven design</h1>
+			<footer class="og-meta">
+				<span class="og-name"><Logo /> Scott Kellum</span>
+				<span class="og-site">scottkellum.com</span>
+			</footer>
+		</main>
+		<script is:inline>
+			const titleEl = document.getElementById('og-title');
+			const title = new URLSearchParams(location.search).get('title');
+			if (title) titleEl.textContent = title;
+			// Exposed to CSS so the type size can respond to longer titles.
+			document.documentElement.style.setProperty('--title-length', String(titleEl.textContent.length));
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--primary: hsl(75, 100%, 48%);
+		--foreground: #000;
+		--background: hsl(70, 20%, 95%);
+		--font-display: Wayfinder, system-ui;
+		--font-cover: Kass, system-ui;
+		--mono: Arnold, ui-monospace, Menlo, monospace;
+	}
+
+	html,
+	body {
+		margin: 0;
+	}
+
+	/* The canvas: matches the 1200×630 screenshot size */
+	.og {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		box-sizing: border-box;
+		width: 1200px;
+		height: 630px;
+		padding: 64px 72px;
+		display: grid;
+		grid-template-rows: 1fr auto;
+		gap: 48px;
+		background: var(--background);
+		color: var(--foreground);
+	}
+
+	/* Topography texture, same treatment as the post headers */
+	.og::before {
+		content: '';
+		position: absolute;
+		inset: auto 0 0 0;
+		height: 45%;
+		background: var(--primary);
+		filter: url(#topography);
+		z-index: -1;
+	}
+
+	.og-title {
+		align-self: start;
+		margin: 0;
+		max-width: 22ch;
+		font-family: var(--font-display);
+		font-weight: 700;
+		/* Shrinks as titles get longer, between 64px and 120px */
+		font-size: clamp(64px, calc(3600px / var(--title-length, 30)), 120px);
+		line-height: 0.95;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	.og-meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-family: var(--mono);
+		font-size: 28px;
+	}
+
+	.og-name {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.og-name .logo {
+		width: 48px;
+		height: 48px;
+	}
+</style>
