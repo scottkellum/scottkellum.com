@@ -5,7 +5,9 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Filters from '../components/Filters.astro';
 
 type Props = CollectionEntry<'work'>['data'];
-let { title, description, pubDate, heroImage, heroWide, alt, readNext } = Astro.props;
+let { title, description, pubDate, heroImage, heroWide, alt, readNext, category } = Astro.props;
+
+const categoryClass = `category-${category.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
 const work = (await getCollection('work')).sort(
 	(b, a) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf()
@@ -27,7 +29,7 @@ if (readNext) {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class={categoryClass}>
 	<head>
 		<BaseHead title={`${title} | Scott Kellum`} description={description} />
 	</head>
@@ -74,6 +76,15 @@ if (readNext) {
 </html>
 
 <style>
+  .category-work {
+    --primary: hsl(40deg 30% 85%);
+  }
+  @media (prefers-color-scheme: dark) {
+    .category-work {
+      --primary: hsl(-10deg 30% 15%);
+    }
+  }
+
 	/* The lede or cover */
 	hgroup {
 		position: relative;
@@ -226,7 +237,7 @@ if (readNext) {
 	.inner :global(.bento) {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1px;
+		gap: 0.5rem;
 		margin-block: 1rlh;
 		list-style: none;
 		break-inside: avoid;
@@ -237,9 +248,9 @@ if (readNext) {
 	.inner :global(.bento .box) {
 		flex: 1;
 		background: var(--primary);
-		color: #fff;
 		padding: 1rem;
 		line-height: 1;
+		outline: 0.5rem solid var(--background);
 	}
 	.inner :global(.bento .value) {
 		font-size: 3rem;
@@ -294,12 +305,12 @@ if (readNext) {
 	}
 
 	/* CTA */
-	.inner :global(p:has(.cta)) {
+	.inner :global(.cta) {
 		text-indent: 0;
 		font-size: 1.67rem;
 		margin: 0;
 		break-inside: avoid;
-		min-height: var(--column-height);
+		/*min-height: var(--column-height);*/
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
@@ -310,14 +321,19 @@ if (readNext) {
 	.inner :global(img) {
 		width: 100%;
 		height: auto;
-		margin-block: 1rlh;
+		margin-block: 0;
 		break-inside: avoid;
 		object-position: center;
 	}
-	.inner :global(p:has(img)) {
-	  text-indent: 0;
-	}
-	.inner :global(.wide) {
+.inner :global(.caption),
+.inner :global(figcaption) {
+  margin-block: 0.25em 0.5em;
+  font-family: var(--mono);
+  line-height: 1.3;
+  opacity: 0.7;
+  font-style: italic;
+}
+.inner :global(.wide) {
 		position: relative;
 		height: 100vh;
 		top: calc(var(--column-height) - var(--page-height));
@@ -379,7 +395,7 @@ if (readNext) {
 		text-indent: 0;
 		margin-top: -3lh;
 	}
-	.inner > :global(p:first-child:first-letter) {
+	.inner > :global(p:first-of-type:first-letter) {
 		initial-letter: 6 3;
 		font-weight: 500;
 		/*color: var(--primary);*/

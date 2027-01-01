@@ -1,12 +1,12 @@
 ---
-title: 'Launching a Marquee News Vertical'
-description: 'In just 9 weeks we took Vox from an idea to a successful media launch.'
-pubDate: 'Mar 9 2014'
-heroImage: '/img/vox.svg'
-heroWide: '/img/vox-banner.avif'
-category: 'work'
+title: "Launching a Marquee News Vertical"
+description: "In just 9 weeks we took Vox from an idea to a successful media launch."
+pubDate: "Mar 9 2014"
+heroImage: "/img/vox.svg"
+heroWide: "/img/vox-banner.avif"
+category: "work"
 pinned: true
-tags: ['design', 'development', 'product design', 'editorial']
+tags: ["design", "development", "product design", "editorial"]
 ---
 
 <div class="bento">
@@ -50,4 +50,3 @@ With tight collaboration and dedication, we were able to launch Vox with unprece
 </ul>
 
 <a href="https://vox.com/" target="_blank" class="cta">Visit Vox</a>
-
