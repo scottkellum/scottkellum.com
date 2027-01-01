@@ -314,6 +314,9 @@ if (readNext) {
 		break-inside: avoid;
 		object-position: center;
 	}
+	.inner :global(p:has(img)) {
+	  text-indent: 0;
+	}
 	.inner :global(.wide) {
 		position: relative;
 		height: 100vh;

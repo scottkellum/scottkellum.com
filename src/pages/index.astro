@@ -140,8 +140,8 @@ const pinnedWork = work
 		padding: var(--gutter);
 		padding-block: 2rem calc(var(--gutter) * 2);
 		overflow-y: auto;
-		/*border-inline-start: 1px solid var(--border);*/
 		box-shadow: -1px 0 0 var(--border);
+		z-index: 1;
 	}
 	h2 {
 		font: inherit;
@@ -170,7 +170,7 @@ const pinnedWork = work
 		overflow: hidden;
 		padding-block-end: 0;
 		border-inline-start: none;
-		z-index: -1;
+		z-index: 0;
 	}
 	.cover,
 	.cover::scroll-marker {
